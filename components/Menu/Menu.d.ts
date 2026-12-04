@@ -11,6 +11,11 @@ interface MenuBaseProps<T extends object> extends Omit<AriaMenuProps<T>, "items"
     offset?: PopoverProps["offset"];
     /**  */
     className?: string | ClassNameObject;
+    /**
+     * Custom content shown below the items, separated by a divider. It lives outside the menu collection, so it is not
+     * a menu item: no item focus or selection, and interacting with it does not close the menu.
+     */
+    footer?: ReactNode;
 }
 interface MenuItemProps extends Omit<AriaMenuItemProps, "onAction" | "onPress"> {
     /** Content shown before the label, e.g. an icon or a checkbox indicator. Replaced by a loader while loading. */
