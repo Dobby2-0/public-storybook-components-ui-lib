@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{lc as t,sc as n}from"./iframe-CJaEsBZX.js";import{t as r}from"./react-By_TmiX5.js";var i,a;function o(){return(o=e((()=>{t(),i=r(),a=()=>{let e=(0,i.useContext)(n);if(!e)throw Error(`useToast must be used within a ToastProvider`);return e.toast}})))()}export{a as n,o as t};
