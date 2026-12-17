@@ -22,7 +22,11 @@ declare const useServerSelection: ({ totalCount, fetchIds, }: UseServerSelection
     selectionCount: number;
     /** Explicit ids of the selected rows, fetched when "all" or the first rows are selected */
     resolveSelectedIds: () => Promise<string[]>;
-    /** Replaces the selection with exactly these ids (leaves "all" and the first rows) */
+    /**
+     * Replaces the selection with exactly these ids (leaves "all" and the first
+     * rows). Stable between renders, so it can go in a dependency list, e.g. of
+     * an effect that clears the selection.
+     */
     setSelectedIds: (ids: string[]) => void;
 };
 export { useServerSelection };
