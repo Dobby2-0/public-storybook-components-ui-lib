@@ -60,6 +60,8 @@ declare const useResponsiveListImpl: <TKey extends string, TNode>({ options, que
      * `api.refreshInfiniteCache()` to refresh the current page in place.
      */
     readonly invalidateCache?: undefined;
+    /** The variables the table's pages are fetched with right now, including the sort the user picked. See `usePagedDatasource`. */
+    readonly getQueryVariables?: undefined;
 } | {
     readonly mode: "paged";
     readonly rowModel: "clientSide";
@@ -94,6 +96,8 @@ declare const useResponsiveListImpl: <TKey extends string, TNode>({ options, que
      * `api.refreshInfiniteCache()` to refresh the current page in place.
      */
     readonly invalidateCache?: undefined;
+    /** The variables the table's pages are fetched with right now, including the sort the user picked. See `usePagedDatasource`. */
+    readonly getQueryVariables?: undefined;
 } | {
     readonly mode: "paged";
     readonly rowModel: "infinite";
@@ -109,6 +113,8 @@ declare const useResponsiveListImpl: <TKey extends string, TNode>({ options, que
      * `api.refreshInfiniteCache()` to refresh the current page in place.
      */
     readonly invalidateCache: () => void;
+    /** The variables the table's pages are fetched with right now, including the sort the user picked. See `usePagedDatasource`. */
+    readonly getQueryVariables: () => import('@apollo/client').OperationVariables;
     readonly tableProps: {
         readonly datasource: import('ag-grid-community').IDatasource;
         readonly selectionResetKey: string;

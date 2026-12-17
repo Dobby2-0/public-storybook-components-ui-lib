@@ -1,3 +1,4 @@
+export { getExcludedIds, getSelectionCount, isFirstRowsSelection, resolveSelectionIds, } from './components/Table/Ag-Grid/utils/selection.ts';
 export * from './hooks';
 export type { Address, DobbyFile } from './types';
 export type * from './types/file-tree';
@@ -70,7 +71,7 @@ export { Skeleton } from './components/Skeleton/Skeleton';
 export { SpellcheckedInput } from './components/SpellcheckedInput/SpellcheckedInput';
 export { SwipeableActionBlock } from './components/SwipeableActionBlock/SwipeableActionBlock.tsx';
 export { Switch } from './components/Switch/Switch';
-export { AgGridTable, type AgGridReact, type AgGridTableProps, type AnyRowSelectionValue, type ColDef, type CustomCellRendererProps, type GetRowIdParams, type IDatasource, type RowClickedEvent, type RowMenuItem, type RowSelectionValue, type SelectAllMenuContext, type SelectAllMenuItem, type SelectAllMenuItemsBuilder, type Sort, type SortChangedEvent, type SortModelItem, type ValueGetterParams, } from './components/Table/Ag-Grid/Ag-grid-table.tsx';
+export { AgGridTable, SELECT_ALL_LIMIT, type AgGridReact, type AgGridTableProps, type AnyRowSelectionValue, type ColDef, type CustomCellRendererProps, type FirstRowsSelection, type GetRowIdParams, type IDatasource, type RowClickedEvent, type RowMenuItem, type RowSelectionValue, type SelectAllMenuContext, type SelectAllMenuItem, type SelectAllMenuItemsBuilder, type Sort, type SortChangedEvent, type SortModelItem, type ValueGetterParams, } from './components/Table/Ag-Grid/Ag-grid-table.tsx';
 export { Table, type ColumnDefinition, type SortDescriptor, type TableProps, } from './components/Table/React-Aria/Table.tsx';
 export { Tabs, type TabItem } from './components/Tabs/Tabs';
 export { TemplateEditor, type TemplateEditorProps, } from './components/TemplateEditor/TemplateEditor.tsx';

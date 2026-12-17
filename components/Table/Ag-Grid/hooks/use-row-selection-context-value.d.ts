@@ -5,8 +5,8 @@ import { AnyRowSelectionValue, RowSelectionChangeHandler, SelectAllMenuItemsBuil
  * also returning handleRowSelect directly for callers that need it outside the context
  * (e.g. row-click-to-select).
  */
-declare const useRowSelectionContextValue: (selectionMode?: "single" | "multiple", selectedRowIds?: AnyRowSelectionValue, onRowSelectionChange?: RowSelectionChangeHandler, totalCount?: number, selectAllMenuItems?: SelectAllMenuItemsBuilder) => {
+declare const useRowSelectionContextValue: (selectionMode?: "single" | "multiple", selectedRowIds?: AnyRowSelectionValue, onRowSelectionChange?: RowSelectionChangeHandler, totalCount?: number, selectAllMenuItems?: SelectAllMenuItemsBuilder, selectAllLimit?: Pick<RowSelectionContextProps, "selectableCount" | "limitSelectAll">) => {
     contextValue: RowSelectionContextProps;
-    handleRowSelect: (id: string, selected: boolean) => void;
+    handleRowSelect: (id: string, selected: boolean, rowIndex?: number) => void;
 };
 export { useRowSelectionContextValue };

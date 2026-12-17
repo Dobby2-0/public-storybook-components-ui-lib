@@ -48,6 +48,7 @@ declare const usePagedQuery: <TKey extends string, TNode>({ query, queryVariable
     readonly resetCache: () => void;
     readonly invalidateCache: () => void;
     readonly setOverrideVariables: (variables: OperationVariables) => void;
+    readonly getQueryVariables: () => OperationVariables;
 };
 export { usePagedQuery };
 export type { PagedQueryConfig, PagedQueryOptions };

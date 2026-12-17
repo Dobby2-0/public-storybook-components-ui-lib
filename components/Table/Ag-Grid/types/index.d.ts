@@ -5,12 +5,23 @@ export interface ClassNameObject {
     base?: string;
     grid?: string;
 }
+/**
+ * The first `first` rows of the table in its current order, minus `excludedIds`,
+ * plus `includedIds` (rows beyond the first ones that were ticked by hand). Emitted
+ * by the default select-all menu when `limitSelectAll` is set, so a large table is
+ * never selected row by row: the ids are only resolved when an action needs them.
+ */
+export interface FirstRowsSelection {
+    first: number;
+    excludedIds: string[];
+    includedIds: string[];
+}
 export type RowSelectionValue = "all" | string[] | {
     excludedIds: string[];
-};
+} | FirstRowsSelection;
 export type AnyRowSelectionValue = string | string[] | {
     excludedIds: string[];
-};
+} | FirstRowsSelection;
 export type RowSelectionChangeHandler = ((selectedIds: RowSelectionValue) => void) | ((selectedId: string | undefined) => void);
 /** What a custom select-all menu can use to build and run its items */
 export interface SelectAllMenuContext {
@@ -116,6 +127,22 @@ interface MultipleSelectionWithSelectAllProps {
      * re-renders the selection column on every render of the parent.
      */
     selectAllMenuItems?: SelectAllMenuItemsBuilder;
+    /**
+     * Optional: how many rows can be selected, when that is fewer than the total
+     * (e.g. rows that `disableRowSelectionCondition` rules out). Replaces the total
+     * in the "All" item of the default menu.
+     */
+    selectableCount?: number;
+    /**
+     * Optional: caps "All" at `SELECT_ALL_LIMIT` rows in the default menu. Above
+     * the limit "All" is replaced by "First {limit} rows", which reports a
+     * `FirstRowsSelection` through `onRowSelectionChange`: the first rows in the
+     * current sort order, so nothing has to be fetched while selecting. The
+     * consumer resolves it to ids when an action runs. Needs a controlled
+     * `selectedRowIds` and a consumer that handles `FirstRowsSelection`. Without it
+     * "All" is never capped and that value is never reported.
+     */
+    limitSelectAll?: boolean;
 }
 interface MultipleSelectionProps {
     selectionMode?: "multiple";
@@ -140,6 +167,10 @@ export type AgGridTableInternalProps<RowData extends {
     enableSelectAll?: boolean;
     /** Optional: custom items for the select-all dropdown, see `AgGridTableProps` */
     selectAllMenuItems?: SelectAllMenuItemsBuilder;
+    /** Optional: number of selectable rows, see `AgGridTableProps` */
+    selectableCount?: number;
+    /** Optional: caps "All" at `SELECT_ALL_LIMIT`, see `AgGridTableProps` */
+    limitSelectAll?: boolean;
     /** Selected row ids used for row selection (controlled) */
     selectedRowIds?: AnyRowSelectionValue;
     /** Optional: onRowSelectionChange callback */

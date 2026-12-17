@@ -1,3 +1,4 @@
+export { fetchAllPages, type FetchAllPagesOptions, type PageRequest, type PagedConnection, } from './data-fetching/fetch-all-pages.ts';
 export { resolveConnectionNode, useEnsureSelectedItem, type UseEnsureSelectedItemConfig, } from './data-fetching/use-ensure-selected-item.ts';
 export { useEnsureSelectedItems, type UseEnsureSelectedItemsConfig, } from './data-fetching/use-ensure-selected-items.ts';
 export { useInfiniteDatasource, usePaginatedDatasource, type InfiniteDatasource, type PaginatedDatasource, } from './data-fetching/use-infinite-datasource.ts';
@@ -7,6 +8,7 @@ export { usePagedDatasource, type PagedDatasource, } from './data-fetching/use-p
 export { usePagedList, type PagedList } from './data-fetching/use-paged-list.ts';
 export type { PagedQueryConfig } from './data-fetching/use-paged-query.ts';
 export { useResponsiveList, type DesktopRowModel, type ResponsiveList, type ResponsiveListConfig, type ResponsiveListTableProps, } from './data-fetching/use-responsive-list.ts';
+export { useServerSelection, type UseServerSelectionConfig, } from './data-fetching/use-server-selection.ts';
 export { useOperation } from './operations/use-operation';
 export { useAutoPageSize } from './use-auto-page-size.ts';
 export { useDobbyContext } from './use-dobby-context';

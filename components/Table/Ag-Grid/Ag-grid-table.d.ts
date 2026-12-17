@@ -6,7 +6,8 @@ declare const AgGridTable: <RowData extends {
 }>(props: AgGridTableProps<RowData> & {
     ref?: Ref<AgGridReact<RowData>>;
 }) => ReactElement | null;
-export type { AgGridTableProps, AnyRowSelectionValue, RowMenuItem, RowSelectionValue, SelectAllMenuContext, SelectAllMenuItem, SelectAllMenuItemsBuilder, Sort, SortDirection, SortValue, } from './types';
+export { SELECT_ALL_LIMIT } from './constants';
+export type { AgGridTableProps, AnyRowSelectionValue, FirstRowsSelection, RowMenuItem, RowSelectionValue, SelectAllMenuContext, SelectAllMenuItem, SelectAllMenuItemsBuilder, Sort, SortDirection, SortValue, } from './types';
 export type { ColDef, GetRowIdParams, IDatasource, RowClickedEvent, SortChangedEvent, SortModelItem, ValueGetterParams, } from 'ag-grid-community';
 export type { AgGridReact, CustomCellRendererProps } from 'ag-grid-react';
 export { AgGridTable };
